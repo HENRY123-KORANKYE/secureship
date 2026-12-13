@@ -1,0 +1,20 @@
+id: SS-004
+title: Repeated object-level authorisation failures (IDOR probing)
+status: stable
+description: An authenticated user repeatedly requests objects they do not own.
+logsource:
+  product: secureship
+  service: api
+detection:
+  selection:
+    event: idor_attempt
+  condition: selection | count() by user >= 3
+threshold: 3
+level: medium
+tags:
+  - attack.initial_access
+  - attack.t1190
+  - owasp.api1
+falsepositives:
+  - Broken client code requesting stale object IDs
+response: Review the account, rate-limit it, and confirm the API still enforces ownership checks.

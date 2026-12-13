@@ -1,0 +1,19 @@
+{"event": "login_success", "src_ip": "198.51.100.7", "ts": "2026-12-01T09:00:00Z", "user": "alice"}
+{"event": "login_failure", "src_ip": "203.0.113.50", "ts": "2026-12-01T09:10:00Z", "user": "admin"}
+{"event": "login_failure", "src_ip": "203.0.113.50", "ts": "2026-12-01T09:10:10Z", "user": "admin"}
+{"event": "login_failure", "src_ip": "203.0.113.50", "ts": "2026-12-01T09:10:20Z", "user": "admin"}
+{"event": "login_failure", "src_ip": "203.0.113.50", "ts": "2026-12-01T09:10:30Z", "user": "admin"}
+{"event": "login_failure", "src_ip": "203.0.113.50", "ts": "2026-12-01T09:10:40Z", "user": "admin"}
+{"event": "account_locked", "src_ip": "203.0.113.50", "ts": "2026-12-01T09:10:40Z", "user": "admin"}
+{"event": "login_failure", "src_ip": "192.0.2.99", "ts": "2026-12-01T10:00:00Z", "user": "bob"}
+{"event": "login_failure", "src_ip": "192.0.2.99", "ts": "2026-12-01T10:01:00Z", "user": "carol"}
+{"event": "login_failure", "src_ip": "192.0.2.99", "ts": "2026-12-01T10:02:00Z", "user": "dave"}
+{"event": "login_failure", "src_ip": "192.0.2.99", "ts": "2026-12-01T10:03:00Z", "user": "erin"}
+{"event": "login_failure", "src_ip": "198.51.100.23", "ts": "2026-12-01T11:00:00Z", "user": "frank"}
+{"event": "login_failure", "src_ip": "198.51.100.23", "ts": "2026-12-01T11:00:30Z", "user": "frank"}
+{"event": "login_failure", "src_ip": "198.51.100.23", "ts": "2026-12-01T11:01:00Z", "user": "frank"}
+{"event": "login_success", "src_ip": "198.51.100.23", "ts": "2026-12-01T11:01:30Z", "user": "frank"}
+{"event": "idor_attempt", "src_ip": "192.0.2.14", "ts": "2026-12-01T12:00:00Z", "user": "mallory", "note_id": 1}
+{"event": "idor_attempt", "src_ip": "192.0.2.14", "ts": "2026-12-01T12:00:05Z", "user": "mallory", "note_id": 2}
+{"event": "idor_attempt", "src_ip": "192.0.2.14", "ts": "2026-12-01T12:00:10Z", "user": "mallory", "note_id": 3}
+not valid json should be skipped

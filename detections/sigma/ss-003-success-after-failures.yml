@@ -1,0 +1,22 @@
+id: SS-003
+title: Successful login following a burst of failures
+status: experimental
+description: A user logs in successfully after three or more recent failures, which may indicate a guessed or stuffed credential.
+logsource:
+  product: secureship
+  service: auth
+detection:
+  selection_fail:
+    event: login_failure
+  selection_success:
+    event: login_success
+  condition: selection_success preceded by 3+ selection_fail for same user within 600s
+min_failures: 3
+window_seconds: 600
+level: critical
+tags:
+  - attack.initial_access
+  - attack.t1078
+falsepositives:
+  - Legitimate user who mistyped a password a few times before getting it right
+response: Treat the account as suspect; invalidate sessions, force reset, check activity after the login.

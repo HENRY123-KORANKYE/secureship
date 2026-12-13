@@ -1,0 +1,4 @@
+{"event": "login_success", "src_ip": "198.51.100.7", "ts": "2026-12-01T09:00:00Z", "user": "alice"}
+{"event": "login_failure", "src_ip": "198.51.100.8", "ts": "2026-12-01T09:05:00Z", "user": "bob"}
+{"event": "login_success", "src_ip": "198.51.100.8", "ts": "2026-12-01T09:05:30Z", "user": "bob"}
+{"event": "user_registered", "src_ip": "198.51.100.9", "ts": "2026-12-01T09:30:00Z", "user": "carol"}
