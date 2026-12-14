@@ -14,7 +14,8 @@ RUN groupadd --system app && useradd --system --gid app --no-create-home --shell
 
 WORKDIR /srv
 COPY requirements.txt .
-RUN pip install --upgrade pip && pip install -r requirements.txt
+# The base image bundles an old setuptools (CVE-2025-47273); upgrade it along with pip.
+RUN pip install --upgrade pip "setuptools>=78.1.1" && pip install -r requirements.txt
 
 COPY app/ ./app/
 
