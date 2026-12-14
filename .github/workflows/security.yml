@@ -76,6 +76,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker build -t secureship:ci .
+      - name: Diagnose - where are the setuptools copies?
+        run: |
+          docker run --rm --entrypoint sh secureship:ci -c 'pip list 2>/dev/null | grep -i -E "setuptools|wheel|^pip " ; echo "--- files ---"; find / -maxdepth 9 \( -iname "setuptools*" -o -iname "pkg_resources" \) -not -path "/proc/*" 2>/dev/null'
       - uses: aquasecurity/trivy-action@0.35.0
         env:
           # Mirrors avoid "TOOMANYREQUESTS" failures when downloading the vulnerability database.
