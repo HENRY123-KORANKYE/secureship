@@ -1,0 +1,8 @@
+# Accepted finding, reviewed 2026-12-13.
+# CVE-2025-47273 (setuptools PackageIndex path traversal) is reported against setuptools 70.3.0.
+# That version is only listed in pip's bundled SBOM (pip/_vendor/bom.cdx.json) and vendor.txt,
+# because pip vendors a copy of pkg_resources taken from setuptools 70.3.0.
+# The vulnerable code lives in setuptools.package_index, which pip does not ship, and the
+# application does not install setuptools. Not exploitable here.
+# Re-review when pip updates its vendored copy, or if setuptools is ever added to the image.
+CVE-2025-47273

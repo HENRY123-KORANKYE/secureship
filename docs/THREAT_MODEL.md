@@ -49,6 +49,12 @@ A small authenticated notes API plus its logging pipeline and cloud log storage.
 - SQLite is for demo purposes; production would use a managed database with least-privilege credentials.
 - Detections are threshold-based and will produce false positives behind shared NAT.
 
+## Accepted risks
+
+| Finding | Why it is accepted | Where recorded |
+|---|---|---|
+| CVE-2025-47273 (setuptools) flagged by Trivy | Trivy reads pip's bundled SBOM, which lists setuptools 70.3.0 because pip vendors `pkg_resources`. The vulnerable `package_index` module is not shipped, and setuptools is not installed in the image. | `.trivyignore` (re-review when pip updates its vendored copy) |
+
 ## Next steps
 
 1. Ship logs to a real SIEM (Elastic or Splunk) and convert the Sigma rules with `sigma-cli`.
