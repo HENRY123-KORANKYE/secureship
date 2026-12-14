@@ -19,7 +19,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - run: pytest -q
+      - run: python -m pytest -q
       - name: Terraform guardrails
         run: python infra/policy/terraform_guardrails.py
 
@@ -36,10 +36,10 @@ jobs:
       - run: pip install bandit
       - name: Bandit (Python SAST)
         run: bandit -r app detections -ll
-      - uses: github/codeql-action/init@v3
+      - uses: github/codeql-action/init@v4
         with:
           languages: python
-      - uses: github/codeql-action/analyze@v3
+      - uses: github/codeql-action/analyze@v4
 
   dependencies:
     runs-on: ubuntu-latest
@@ -76,7 +76,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker build -t secureship:ci .
-      - uses: aquasecurity/trivy-action@0.28.0
+      - uses: aquasecurity/trivy-action@0.35.0
+        env:
+          # Mirrors avoid "TOOMANYREQUESTS" failures when downloading the vulnerability database.
+          TRIVY_DB_REPOSITORY: public.ecr.aws/aquasecurity/trivy-db:2,ghcr.io/aquasecurity/trivy-db:2
+          TRIVY_JAVA_DB_REPOSITORY: public.ecr.aws/aquasecurity/trivy-java-db:1,ghcr.io/aquasecurity/trivy-java-db:1
         with:
           image-ref: secureship:ci
           severity: HIGH,CRITICAL

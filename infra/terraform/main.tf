@@ -22,15 +22,37 @@ variable "log_bucket_name" {
   description = "Globally unique name for the security log bucket"
 }
 
+data "aws_caller_identity" "current" {}
+
+# Explicit key policy: only this AWS account's IAM can administer and use the key.
+data "aws_iam_policy_document" "kms" {
+  # checkov:skip=CKV_AWS_111:Standard AWS key policy; "*" resource means "this key" inside a key policy.
+  # checkov:skip=CKV_AWS_356:Standard AWS key policy; "*" resource means "this key" inside a key policy.
+  # checkov:skip=CKV_AWS_109:Root-account statement is required so IAM policies can govern the key; it is not an open grant.
+  statement {
+    sid       = "EnableAccountPermissions"
+    actions   = ["kms:*"]
+    resources = ["*"]
+    principals {
+      type        = "AWS"
+      identifiers = ["arn:aws:iam::${data.aws_caller_identity.current.account_id}:root"]
+    }
+  }
+}
+
 # KMS key so logs are encrypted with a customer-managed key that rotates.
 resource "aws_kms_key" "logs" {
   description             = "SecureShip log encryption"
   enable_key_rotation     = true
   deletion_window_in_days = 30
+  policy                  = data.aws_iam_policy_document.kms.json
 }
 
 # Central bucket for application security logs.
 resource "aws_s3_bucket" "logs" {
+  # checkov:skip=CKV_AWS_18:This IS the log bucket; logging to itself would loop. A production setup would log to a separate audit bucket.
+  # checkov:skip=CKV_AWS_144:Cross-region replication is out of scope for a single-region demo (cost). Production would replicate.
+  # checkov:skip=CKV2_AWS_62:No downstream consumer for bucket events in this demo. Production would notify the SIEM pipeline.
   bucket = var.log_bucket_name
 }
 
@@ -67,6 +89,9 @@ resource "aws_s3_bucket_lifecycle_configuration" "logs" {
     filter {}
     expiration {
       days = 365
+    }
+    abort_incomplete_multipart_upload {
+      days_after_initiation = 7
     }
   }
 }
